@@ -10,28 +10,47 @@
 <link rel="icon" href="icon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#241c5c,#0c0a24);color:#f5f3ff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:36px 20px;text-align:center}
-main{max-width:460px;width:100%}
-img.logo{width:132px;height:132px;border-radius:30px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-h1{font-size:38px;color:#ffc145;margin:20px 0 6px}
-.tag{font-size:18px;line-height:1.4;color:#fff;margin-bottom:26px}
-.btn{display:block;padding:16px 18px;border-radius:16px;font-size:18px;font-weight:700;text-decoration:none;margin:12px 0}
-.play{background:#ffc145;color:#241a02}.ios{background:#272357;color:#fff;border:1px solid rgba(255,255,255,.18)}
-.how{margin:28px 0 10px;font-size:15px;line-height:1.55;color:#cfcaf0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#241c5c,#0c0a24);color:#f5f3ff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 20px;text-align:center}
+main{max-width:440px;width:100%}
+img.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 32px rgba(0,0,0,.5)}
+h1{font-size:32px;color:#ffc145;margin:14px 0 6px}
+.tag{font-size:16px;line-height:1.4;color:#fff;margin-bottom:20px}
+.btn{display:block;padding:16px 18px;border-radius:16px;font-size:18px;font-weight:700;text-decoration:none;margin:12px 0;transition:transform .15s ease}
+.btn:active{transform:scale(.98)}
+.play{background:#ffc145;color:#241a02}.ios{background:#272357;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.redirect-note{font-size:13px;color:#ffc145;margin-top:8px}
+.how{margin:22px 0 10px;font-size:13px;line-height:1.5;color:#cfcaf0}
 .how strong{color:#fff}
-footer{margin-top:auto;padding-top:34px;font-size:13px;color:#a9a3d6;line-height:1.7}
+footer{margin-top:auto;padding-top:24px;font-size:12px;color:#a9a3d6;line-height:1.7}
 footer a{color:#cfcaf0}
-</style></head><body>
+</style>
+<script>
+window.onload = function () {
+  var ua = navigator.userAgent || navigator.vendor || window.opera;
+  var iosUrl = "https://apps.apple.com/fr/app/coinplay/id6822593856";
+  var androidUrl = "https://play.google.com/store/apps/details?id=com.tonnom.coinplay";
+
+  setTimeout(function () {
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      window.location.href = iosUrl;
+    } else if (/android/i.test(ua)) {
+      window.location.href = androidUrl;
+    }
+  }, 600);
+};
+</script>
+</head><body>
 <main>
 <img class="logo" src="icon.png" alt="Icône de CoinPlay">
 <h1>CoinPlay</h1>
 <p class="tag">8 mini-jeux gratuits : Mot du jour, Tetris, Gem Match, Solitaire, Tri de couleurs et plus encore.</p>
 <a class="btn play" href="https://play.google.com/store/apps/details?id=com.tonnom.coinplay">Télécharger sur Google Play</a>
 <a class="btn ios" href="https://apps.apple.com/fr/app/coinplay/id6822593856">Télécharger sur l'App Store</a>
-<p class="how"><strong>Comment ça marche :</strong> tu joues gratuitement, tu cumules des points, et tu peux les échanger contre des récompenses PayPal à partir de 30 000 points (5 €). Les points n'ont aucune valeur garantie. Application gratuite, financée par la publicité, réservée aux 18 ans et plus.</p>
+<p class="redirect-note">Ouverture automatique de ta boutique...</p>
+<p class="how"><strong>Comment ça marche :</strong> joue gratuitement, cumule des points et échange-les contre des récompenses PayPal dès 5 €. Points sans valeur garantie. Application gratuite financée par la publicité (18+).</p>
 </main>
 <footer>
-<a href="https://sites.google.com/view/coinplay-privacy/accueil">Politique de confidentialité</a> · Contact : <a href="mailto:testsview@gmail.com">testsview@gmail.com</a><br>
+<a href="https://sites.google.com/view/coinplay-privacy/accueil">Politique de confidentialité</a> · <a href="cgu.html">CGU</a> · Contact : <a href="mailto:testsview@gmail.com">testsview@gmail.com</a><br>
 Apple n'est ni sponsor ni partenaire de cette application.
 </footer>
 </body></html>
